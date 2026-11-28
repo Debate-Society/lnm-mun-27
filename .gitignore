@@ -1,0 +1,11 @@
+# macOS metadata
+.DS_Store
+
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Website dependencies and build output
+node_modules/
+dist/
