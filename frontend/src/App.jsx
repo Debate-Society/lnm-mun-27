@@ -1,3 +1,10 @@
-export default function App() {
-  return null
+import PrizePool from "./components/PrizePool";
+function App() {
+  return (
+    <>
+      <PrizePool />
+    </>
+  );
 }
+
+export default App;
