@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import Committees from './Committees.jsx'
 
 const startTime = import.meta.env.VITE_CONFERENCE_START || '2027-01-23T09:00:00+05:30'
 const conferenceDates = import.meta.env.VITE_CONFERENCE_DATES || '23–24 January 2027'
@@ -90,6 +91,10 @@ export default function App() {
   const moreMenu = useRef(null)
 
   useEffect(() => {
+    if (window.location.hash === '#committees') {
+      document.getElementById('committees')?.scrollIntoView({ behavior: 'instant' })
+    }
+
     function closeOnOutsideClick(event) {
       const menu = moreMenu.current
       if (menu?.open && !menu.contains(event.target)) menu.open = false
@@ -138,6 +143,7 @@ export default function App() {
         </section>
         <Countdown />
         <Snapshots />
+        <Committees />
         <section id="registration" className="registration" aria-labelledby="registration-title">
           <h2 id="registration-title">Be part of <em>LNM MUN’27</em></h2>
           <p>Registrations are now open for the conference. Join us on {conferenceDates} at LNMIIT, Jaipur.</p>
