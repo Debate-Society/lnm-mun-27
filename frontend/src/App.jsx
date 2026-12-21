@@ -14,7 +14,7 @@ const photos = [
   ['DSC07550.jpg', 'Conference awards including the Best Delegation trophy'],
 ]
 const moreLinks = [
-  ['About LNMUN', 'about'], ['Prize Pool', 'prize-pool'], ['Partners', 'partners'],
+  ['About LNMUN', 'about'], ['Partners', 'partners'],
   ['Details', 'details'], ['Country Matrix', 'country-matrix'], ['Contact', 'contact'],
 ]
 
@@ -107,12 +107,12 @@ export default function App() {
       <header className="site-header">
         <a className="wordmark" href="#home">
           <img src="/images/debate-society.png" alt="Debate Society LNMIIT" width="48" height="48" />
-          LNM MUN’27
         </a>
         <nav aria-label="Main navigation">
           <a href="#home">Home</a>
           <a href="#snapshots">Snapshots</a>
           <a href="#committees">Committees</a>
+          <a href="#prize-pool">Prize Pool</a>
           <details className="more" ref={moreMenu}>
             <summary>More</summary>
             <div className="menu">{moreLinks.map(([label, id]) => (
@@ -132,7 +132,7 @@ export default function App() {
             <div className="event"><p>{conferenceDates}</p><p>LNMIIT, Jaipur</p></div>
             <div className="hero-actions">
               <a className="button" href="#committees">Explore Committees <span aria-hidden="true">↓</span></a>
-              <a className="button outline" href="#about">About LNMUN <span aria-hidden="true">↓</span></a>
+              <a className="button outline" href="#about">About LNMMUN <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </section>
