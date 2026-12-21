@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import PrizePool from './components/PrizePool'
 
 const startTime = import.meta.env.VITE_CONFERENCE_START || '2027-01-23T09:00:00+05:30'
 const conferenceDates = import.meta.env.VITE_CONFERENCE_DATES || '23–24 January 2027'
@@ -146,6 +147,7 @@ export default function App() {
             Follow Debate Society LNMIIT on Instagram <span aria-hidden="true">↗</span>
           </a>
         </section>
+        <PrizePool />
       </main>
     </>
   )
