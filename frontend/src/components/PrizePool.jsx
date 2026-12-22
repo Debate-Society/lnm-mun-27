@@ -7,7 +7,7 @@ const awards = [
         description: "For outstanding diplomacy and leadership.",
         prize: "₹10,000",
         label: "THE HIGHEST HONOUR",
-        icon: "crown",
+        icon: "palace",
         featured: true,
     },
     {
@@ -16,7 +16,7 @@ const awards = [
         description: "For exceptional performance and research.",
         prize: "₹5,000",
         label: "DISTINCTION",
-        icon: "medal",
+        icon: "observatory",
     },
     {
         number: "03",
@@ -24,7 +24,7 @@ const awards = [
         description: "For impactful participation and debate.",
         prize: "₹3,000",
         label: "RECOGNITION",
-        icon: "star",
+        icon: "camel",
     },
 ];
 
@@ -157,31 +157,20 @@ function Chhatri() {
 
 /* Little icons that sit in each card's medallion */
 function AwardIcon({ type }) {
+    if (type === "palace") return <HawaMahal />;
     return (
-        <svg className="award-icon" viewBox="0 0 32 32" aria-hidden="true">
-            {type === "crown" && (
-                <>
-                    <path d="M5 23L3 10L10 15L16 5L22 15L29 10L27 23Z" />
-                    <path d="M5 27H27" />
-                    <circle cx="3" cy="9" r="1.4" className="icon-dot" />
-                    <circle cx="16" cy="4" r="1.4" className="icon-dot" />
-                    <circle cx="29" cy="9" r="1.4" className="icon-dot" />
-                </>
-            )}
-            {type === "medal" && (
-                <>
-                    <path d="M10 3L16 14L22 3" />
-                    <circle cx="16" cy="21" r="8" />
-                    <circle cx="16" cy="21" r="4.5" />
-                </>
-            )}
-            {type === "star" && (
-                <polygon points="16,3.5 19.6,11.7 28.5,12.6 21.8,18.6 23.8,27.4 16,22.8 8.2,27.4 10.2,18.6 3.5,12.6 12.4,11.7" />
+        <svg className="award-icon" viewBox="0 0 48 40" aria-hidden="true">
+            {type === "observatory" ? (
+                <g>
+                    <path d="M3 34L31 5V34ZM26 34V22L15 34M31 28Q40 27 44 17V34H31" />
+                    <path d="M8 33L29 11M10 29L13 30M14 25L17 26M18 21L21 22M22 17L25 18M2 36H46" />
+                </g>
+            ) : (
+                <path d="M3 24Q4 16 9 16Q13 17 16 9Q19 4 23 12Q25 17 30 17Q33 17 35 10L37 4L40 5L44 6L46 9L41 10Q40 23 32 25L34 35H31L27 26L17 25L12 35H9L13 24L9 23L6 32H4L6 21Z" />
             )}
         </svg>
     );
 }
-
 /* Small flourish under each award title */
 function Flourish() {
     return (
@@ -209,16 +198,13 @@ function Dunes() {
 export default function PrizePool() {
     return (
         <section id="prize-pool" className="prize-section">
-            <div className="prize-scallop" aria-hidden="true" />
+            
 
             <Rosette className="corner corner-tl" />
             <Rosette className="corner corner-tr" />
 
             <div className="prize-inner">
-                <div className="prize-topline">
-                    <span>LNM MUN ’27</span>
-                    <span>23 — 24 JANUARY</span>
-                </div>
+    
 
                 {/* PRIZE POOL HERO */}
                 <div className="prize-hero">
@@ -229,9 +215,9 @@ export default function PrizePool() {
                     </div>
 
                     <div className="prize-heading">
-                        <h1>
+                        <h2 className="prize-title">
                             Prize <em>Pool</em>
-                        </h1>
+                        </h2>
 
                         <Divider className="prize-divider" />
 
@@ -247,7 +233,6 @@ export default function PrizePool() {
                 {/* AWARDS */}
                 <div className="awards-intro">
                     <span>THE AWARDS</span>
-                    <span>01 — 03</span>
                 </div>
 
                 <div className="award-layout">
@@ -256,6 +241,14 @@ export default function PrizePool() {
                             className={`award-card ${award.featured ? "featured-award" : ""}`}
                             key={award.number}
                         >
+                            {award.featured ? (
+                                <div className="award-content award-details award-simple">
+                                    <div className="award-medallion"><AwardIcon type={award.icon} /></div>
+                                    <h3>{award.title}</h3>
+                                    <strong>{award.prize}</strong>
+                                    <p>{award.description}</p>
+                                </div>
+                            ) : (<>
                             <div className="traditional-frame" />
 
                             <div className="award-content">
@@ -280,14 +273,12 @@ export default function PrizePool() {
                                     <strong>{award.prize}</strong>
                                 </div>
                             </div>
+                            </>)}
                         </article>
                     ))}
                 </div>
 
-                <footer className="prize-footer">
-                    <span>DEBATE · DIPLOMACY · DISTINCTION</span>
-                    <span>LNMIIT JAIPUR / 2027</span>
-                </footer>
+
             </div>
 
             <Dunes />

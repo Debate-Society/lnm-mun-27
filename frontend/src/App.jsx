@@ -4,6 +4,14 @@ import PrizePool from './components/PrizePool'
 
 const startTime = import.meta.env.VITE_CONFERENCE_START || '2027-01-23T09:00:00+05:30'
 const conferenceDates = import.meta.env.VITE_CONFERENCE_DATES || '23–24 January 2027'
+const heroVersion = new URLSearchParams(window.location.search).get('hero')
+const isInvitation = !heroVersion
+const isFormal = heroVersion === 'formal'
+const isProgramme = !heroVersion
+const artVersion = new URLSearchParams(window.location.search).get('art')
+const showAssemblyArt = isProgramme && artVersion === 'assembly'
+const showEngraving = isProgramme && artVersion === 'engraving'
+const showDesert = isProgramme && !artVersion
 const photos = [
   ['banner.jpg', 'LNM MUN 26 banner above the conference entrance'],
   ['DSC07079.jpg', 'A panelist raises a card at the committee table'],
@@ -35,7 +43,7 @@ function Countdown() {
     [seconds % 60, 'Seconds'],
   ]
   return (
-    <section className="countdown" aria-labelledby="countdown-title">
+    <section className={heroVersion === 'heritage' ? 'countdown boxed-countdown' : heroVersion === 'editorial' || heroVersion === 'assembly' ? 'countdown boxed-countdown editorial-countdown' : isInvitation || isFormal ? 'countdown boxed-countdown formal-countdown' : 'countdown'} aria-labelledby="countdown-title">
       <h2 id="countdown-title">{seconds === 0 ? 'The conference has begun' : 'Conference begins in'}</h2>
       <div className="time">
         {units.map(([value, label]) => (
@@ -124,18 +132,40 @@ export default function App() {
         <a className="button register" href="/register">Register</a>
       </header>
       <main>
-        <section id="home" className="hero" aria-labelledby="title">
+        <section id="home" className={heroVersion === 'classic' ? 'hero' : heroVersion === 'heritage' ? 'hero diplomatic-hero heritage-hero' : heroVersion === 'turquoise' ? 'hero diplomatic-hero' : heroVersion === 'editorial' ? 'hero diplomatic-hero editorial-hero' : heroVersion === 'assembly' ? 'hero diplomatic-hero assembly-hero' : heroVersion === 'softened' ? 'hero original-hero' : heroVersion === 'skyline' ? 'hero original-hero skyline-hero' : heroVersion === 'unframed' ? 'hero unframed-hero' : isFormal ? 'hero formal-hero' : showDesert ? 'hero programme-hero realistic-desert' : isProgramme ? 'hero programme-hero' : 'hero invitation-hero'} aria-labelledby="title">
           <img className="caravan" src="/images/caravan.png" alt="" />
+          <div className="diplomatic-globe" aria-hidden="true">
+            {showAssemblyArt && <svg className="globe-land" viewBox="0 0 240 240">
+              <path d="M29 58L48 40 73 42 81 51 95 53 87 69 70 77 66 91 53 96 48 116 37 107 33 91 17 80ZM55 116L69 109 86 122 92 143 80 165 78 185 66 202 59 182 61 165 48 147 43 129ZM116 49L133 36 156 39 166 51 186 45 206 54 224 75 211 87 192 84 181 100 167 96 159 113 146 105 138 85 120 84 108 74ZM117 98L138 100 152 113 147 136 136 158 128 170 118 151 112 130 103 118ZM190 151L207 145 224 156 224 176 208 186 190 178 181 163Z" />
+            </svg>}
+            <span /><i /><b />
+          </div>
           <div className="hero-content">
+            {(isFormal || (isProgramme && artVersion)) && <p className="hero-host">The Debate Society, LNMIIT</p>}
             <h1 id="title"><img className="hero-wordmark" src="/images/conference-wordmark.png" alt="LNM MUN’27" width="1490" height="282" /></h1>
             <p className="subtitle">Model United Nations</p>
             <p className="tagline">The world takes the floor in Jaipur.</p>
             <div className="event"><p>{conferenceDates}</p><p>LNMIIT, Jaipur</p></div>
             <div className="hero-actions">
-              <a className="button" href="#committees">Explore Committees <span aria-hidden="true">↓</span></a>
-              <a className="button outline" href="#about">About LNMMUN <span aria-hidden="true">↓</span></a>
+              {isInvitation || isFormal ? <>
+                <a className="button" href="/register">Register Now <span aria-hidden="true">↗</span></a>
+                <a className="button outline" href="#snapshots">Explore the conference <span aria-hidden="true">↓</span></a>
+              </> : <>
+                <a className="button" href="#committees">Explore Committees <span aria-hidden="true">↓</span></a>
+                <a className="button outline" href="#about">About LNMMUN <span aria-hidden="true">↓</span></a>
+              </>}
             </div>
+            {showEngraving && <img className="programme-engraving" src="/images/delegate-engraving.png" alt="" />}
           </div>
+          {showAssemblyArt && <svg className="programme-assembly" viewBox="0 0 320 104" fill="none" aria-hidden="true">
+            <path d="M23 94A137 137 0 0 1 297 94M49 94A111 111 0 0 1 271 94M75 94A85 85 0 0 1 245 94M101 94A59 59 0 0 1 219 94M22 94H298" />
+            <path d="M52 21L68 39M89 7L99 30M132 0L137 23M188 0L183 23M231 7L221 30M268 21L252 39M24 55L46 65M296 55L274 65M83 45L100 58M237 45L220 58M122 38L129 59M198 38L191 59M65 78L91 85M255 78L229 85" />
+            <path d="M145 84H175V94H145ZM152 76H168V84H152Z" />
+          </svg>}
+          {!isInvitation && <figure className="hero-conference-photo">
+            <img src="/images/DSC06916.jpg" alt="Delegates raising their placards during LNM MUN 2026" width="1440" height="960" />
+            <figcaption>In committee · LNM MUN’26</figcaption>
+          </figure>}
         </section>
         <Countdown />
         <Snapshots />
