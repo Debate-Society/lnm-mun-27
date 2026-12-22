@@ -1,0 +1,57 @@
+/* Everything in this section hangs from the same three column lines. */
+.prize-section {
+  --crest: clamp(6rem, 13vw, 13rem);
+  scroll-margin-top: calc(var(--crest) + .5rem);
+  padding: clamp(2.5rem, 4.5vw, 4.5rem) var(--gutter) 1.5rem;
+}
+.prize-heading, .honours, .prize-footer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+
+.prize-heading { row-gap: clamp(.5rem, 1.5vw, 1.5rem); align-items: baseline; }
+.prize-topline { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: var(--small); }
+.prize-heading h2 { grid-area: 2 / 1; font-size: min(var(--title), 5.6vw); white-space: nowrap; }
+.prize-total { display: contents; }
+.prize-total p { grid-area: 1 / 2 / auto / span 2; font-size: var(--small); }
+.prize-total strong { grid-area: 2 / 2 / auto / span 2; font: 400 clamp(4rem, 14.2vw, 17rem)/.95 var(--display); letter-spacing: -.02em; color: var(--gold); white-space: nowrap; }
+.prize-total strong span { font-size: .3em; letter-spacing: .06em; }
+
+.honours { margin-top: clamp(2.5rem, 5vw, 5rem); }
+.awards-intro { grid-column: 1 / -1; padding-bottom: 1rem; font-size: var(--small); }
+.awards-intro span { margin-left: 1.25rem; }
+.award {
+  display: grid;
+  grid-row: span 4;
+  grid-template: subgrid / auto 1fr;
+  column-gap: 1rem;
+  align-items: baseline;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--gold);
+  animation: line .9s cubic-bezier(.2, .7, .1, 1) both paused;
+}
+.seen .award { animation-play-state: running; }
+.award:nth-of-type(2) { animation-delay: .12s; }
+.award:nth-of-type(3) { animation-delay: .24s; }
+.award > div:not(.award-prize) { display: contents; }
+.award-number { font: 400 var(--lead)/1 var(--display); color: var(--gold); }
+.award-label { font-size: .85rem; letter-spacing: .06em; }
+.award h3 { grid-column: 1 / -1; margin-top: clamp(1.25rem, 2.4vw, 2.25rem); font-size: clamp(1.6rem, .9rem + 1.6vw, 2.9rem); line-height: 1.1; }
+.award p { grid-column: 1 / -1; margin-top: .6rem; max-width: 30ch; text-wrap: balance; }
+.award-prize { grid-column: 1 / -1; margin-top: clamp(1.5rem, 2.6vw, 2.5rem); }
+.award-prize span { font-size: var(--small); }
+.award-prize strong { display: block; font: 400 clamp(2.6rem, 5vw, 5.75rem)/1.05 var(--display); letter-spacing: .02em; }
+.prize-footer { grid-column: 1 / -1; margin-top: clamp(2.5rem, 5vw, 5rem); padding-top: 1rem; border-top: var(--rule); font-size: var(--small); }
+.prize-footer span { grid-column: span 2; }
+.prize-footer span:last-child { grid-column: 3; }
+
+@media (max-width: 740px) {
+  .prize-heading, .honours, .prize-footer { display: block; }
+  .prize-heading h2 { margin: 1.25rem 0 1.75rem; font-size: 13.5vw; }
+  .prize-total strong { display: block; font-size: 23vw; }
+  .award { grid-template: auto / auto 1fr auto; padding: 1rem 0 2.25rem; }
+  .award-label { grid-column: 2 / -1; }
+  .award h3 { grid-column: 1 / 3; margin-top: 1rem; font-size: clamp(1.35rem, 6.2vw, 2.4rem); }
+  .award p { grid-area: 3 / 1 / auto / -1; }
+  .award-prize { grid-area: 2 / 3; margin: 0; align-self: end; text-align: right; }
+  .award-prize strong { font-size: clamp(1.7rem, 8.4vw, 3.4rem); }
+  .prize-footer { margin-top: 0; }
+  .prize-footer span { display: block; }
+}
