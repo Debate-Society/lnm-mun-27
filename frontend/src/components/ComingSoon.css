@@ -1,0 +1,41 @@
+.coming-soon { display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; }
+.arrival-nav {
+  display: flex;
+  align-items: center;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  border-bottom: var(--rule);
+}
+.arrival-nav button { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
+.arrival-nav button:hover svg { transform: rotate(-50deg); }
+.arrival-nav button svg { transition: transform .25s; }
+.arrival {
+  --strip: clamp(4.25rem, 15vw, 14rem);
+  --open: calc(var(--strip) + 4vw); /* how much of each gate stays in view */
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 4rem var(--open);
+  text-align: center;
+}
+.arrival h1 { font-size: clamp(3rem, 10.5vw, 13rem); line-height: .95; animation: unveil 1.1s .75s cubic-bezier(.2, .7, .2, 1) backwards; }
+.arrival h1 i { display: block; font-style: normal; }
+.arrival .text-link { animation: unveil .8s 1.2s ease-out backwards; }
+
+/* Two teal gates edged with Element.png in its original, vertical orientation. */
+.gate {
+  position: absolute;
+  inset-block: 0;
+  width: 60vw;
+  background: linear-gradient(var(--teal), var(--teal)) right / calc(100% - var(--strip) + 1px) 100% no-repeat;
+  animation: part 1.7s .15s cubic-bezier(.65, 0, .15, 1) backwards;
+}
+.gate .arches { width: var(--strip); height: 100%; }
+.gate-right { left: calc(100% - var(--open)); --closed: calc(var(--open) - 50vw); }
+.gate-left { right: calc(100% - var(--open)); scale: -1 1; --closed: calc(50vw - var(--open)); }
+@keyframes part { from { translate: var(--closed); } to { translate: 0; } }
+@keyframes unveil { from { opacity: 0; transform: translateY(.25em); } }

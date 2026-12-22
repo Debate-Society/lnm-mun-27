@@ -1,17 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import PrizePool from './components/PrizePool'
+import Horizon from './components/Horizon.jsx'
+import Arches from './components/Arches.jsx'
+import { Lettering, Mark, Wordmark } from './components/Insignia.jsx'
+import ComingSoon from './components/ComingSoon.jsx'
+import Committees from './Committees.jsx'
+import PrizePool from './components/PrizePool.jsx'
 
 const startTime = import.meta.env.VITE_CONFERENCE_START || '2027-01-23T09:00:00+05:30'
 const conferenceDates = import.meta.env.VITE_CONFERENCE_DATES || '23–24 January 2027'
-const heroVersion = new URLSearchParams(window.location.search).get('hero')
-const isInvitation = !heroVersion
-const isFormal = heroVersion === 'formal'
-const isProgramme = !heroVersion
-const artVersion = new URLSearchParams(window.location.search).get('art')
-const showAssemblyArt = isProgramme && artVersion === 'assembly'
-const showEngraving = isProgramme && artVersion === 'engraving'
-const showDesert = isProgramme && !artVersion
 const photos = [
   ['banner.jpg', 'LNM MUN 26 banner above the conference entrance'],
   ['DSC07079.jpg', 'A panelist raises a card at the committee table'],
@@ -23,9 +20,91 @@ const photos = [
   ['DSC07550.jpg', 'Conference awards including the Best Delegation trophy'],
 ]
 const moreLinks = [
-  ['About LNMUN', 'about'], ['Partners', 'partners'],
+  ['About LNMUN', 'about'], ['Prize Pool', 'prize-pool'], ['Partners', 'partners'],
   ['Details', 'details'], ['Country Matrix', 'country-matrix'], ['Contact', 'contact'],
 ]
+const footerLinks = [
+  ['Home', 'home'], ['Snapshots', 'snapshots'], ['Committees', 'committees'],
+  ['About LNMUN', 'about'], ['Prize Pool', 'prize-pool'], ['Details', 'details'],
+]
+
+function Arrow({ direction = 'up-right' }) {
+  return (
+    <svg className={`arrow ${direction}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M3 12h17m-7-7 7 7-7 7" />
+    </svg>
+  )
+}
+
+function Header() {
+  const more = useRef(null)
+  const [expanded, setExpanded] = useState(false)
+  const [active, setActive] = useState('home')
+  const toggle = useRef(null)
+  const header = useRef(null)
+
+  function closeMenu() {
+    setExpanded(false)
+    more.current.open = false
+  }
+
+  useEffect(() => {
+    const sections = [...document.querySelectorAll('main section[id]')]
+    function highlight() {
+      const section = sections.findLast(el => el.getBoundingClientRect().top <= window.innerHeight * .35)
+      setActive(section?.id ?? 'home')
+    }
+    function dismiss(event) {
+      if (!header.current.contains(event.target)) closeMenu()
+      else if (!more.current.contains(event.target)) more.current.open = false
+    }
+    highlight()
+    window.addEventListener('scroll', highlight, { passive: true })
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      window.removeEventListener('scroll', highlight)
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [])
+
+  return (
+    <header className="site-header" ref={header} onKeyDown={event => {
+      if (event.key !== 'Escape') return
+      if (more.current.open) {
+        more.current.querySelector('summary').focus()
+        more.current.open = false
+      } else if (expanded) {
+        closeMenu()
+        toggle.current.focus()
+      }
+    }}>
+      <div className="masthead">
+        <a className="wordmark" href="#home" onClick={closeMenu}><Mark name="society" label="Debate Society LNMIIT" /><Wordmark /></a>
+        <button ref={toggle} type="button" className="menu-toggle" aria-expanded={expanded}
+          aria-controls="navigation" aria-label={expanded ? 'Close menu' : 'Open menu'}
+          onClick={() => setExpanded(!expanded)}><span /><span /></button>
+        <nav id="navigation" className={expanded ? 'expanded' : ''} aria-label="Main navigation"
+          onClick={event => { if (event.target.closest('a')) closeMenu() }}>
+          {['Home', 'Snapshots', 'Committees'].map(label => (
+            <a key={label} href={`#${label.toLowerCase()}`}
+              aria-current={active === label.toLowerCase() ? 'location' : undefined}>{label}</a>
+          ))}
+          <details className="more" ref={more}>
+            <summary>More</summary>
+            <div className="menu">{moreLinks.map(([label, id]) =>
+              id === 'partners' || id === 'country-matrix'
+                ? <span key={id} role="link" aria-disabled="true">{label}</span>
+                : <a key={id} href={`#${id}`}>{label}</a>
+            )}</div>
+          </details>
+        </nav>
+        <a className="button register" href="/register">Register <Arrow /></a>
+      </div>
+    </header>
+  )
+}
 
 function Countdown() {
   const [now, setNow] = useState(Date.now)
@@ -43,142 +122,153 @@ function Countdown() {
     [seconds % 60, 'Seconds'],
   ]
   return (
-    <section className={heroVersion === 'heritage' ? 'countdown boxed-countdown' : heroVersion === 'editorial' || heroVersion === 'assembly' ? 'countdown boxed-countdown editorial-countdown' : isInvitation || isFormal ? 'countdown boxed-countdown formal-countdown' : 'countdown'} aria-labelledby="countdown-title">
+    <div className="countdown" aria-labelledby="countdown-title">
       <h2 id="countdown-title">{seconds === 0 ? 'The conference has begun' : 'Conference begins in'}</h2>
       <div className="time">
         {units.map(([value, label]) => (
-          <span key={label}><strong>{Number.isFinite(start) ? String(value).padStart(2, '0') : '—'}</strong> {label}</span>
+          <span key={label}><strong key={value}>{Number.isFinite(start) ? String(value).padStart(2, '0') : '—'}</strong> {label}</span>
         ))}
       </div>
-    </section>
+    </div>
   )
 }
 
 function Snapshots() {
   const strip = useRef(null)
-  const [position, setPosition] = useState({ fraction: 0, visible: 1 })
+  const [index, setIndex] = useState(1)
+  const [visible, setVisible] = useState(false)
+  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [hovered, setHovered] = useState(false)
+  const touch = useRef(null)
+  const playing = visible && !paused && !hovered
+
+  function step(direction) {
+    setIndex(i => (i + direction + photos.length) % photos.length)
+  }
+
   useEffect(() => {
-    const gallery = strip.current
-    function measure() {
-      const range = gallery.scrollWidth - gallery.clientWidth
-      setPosition({ fraction: range > 0 ? Math.min(1, Math.max(0, gallery.scrollLeft / range)) : 0, visible: gallery.clientWidth / gallery.scrollWidth })
-    }
-    const observer = new ResizeObserver(measure)
-    observer.observe(gallery)
-    gallery.addEventListener('scroll', measure, { passive: true })
-    measure()
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
+    observer.observe(strip.current)
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const stop = () => { if (motion.matches) setPaused(true) }
+    motion.addEventListener('change', stop)
     return () => {
       observer.disconnect()
-      gallery.removeEventListener('scroll', measure)
+      motion.removeEventListener('change', stop)
     }
   }, [])
-  function advance(direction) {
-    const gallery = strip.current
-    gallery.scrollBy({ left: direction * gallery.firstElementChild.offsetWidth, behavior: 'auto' })
-  }
+
+  useEffect(() => {
+    if (!playing) return
+    const timer = setTimeout(() => step(1), 5800)
+    return () => clearTimeout(timer)
+  }, [playing, index])
+
   return (
     <section id="snapshots" className="snapshots" aria-labelledby="snapshots-title">
       <div className="gallery-header">
         <h2 id="snapshots-title">Snapshots</h2>
         <div className="gallery-buttons">
-          <button type="button" aria-label="Previous snapshots" aria-controls="gallery" disabled={position.fraction <= .001} onClick={() => advance(-1)}>←</button>
-          <button type="button" aria-label="Next snapshots" aria-controls="gallery" disabled={position.visible >= 1 || position.fraction >= .999} onClick={() => advance(1)}>→</button>
+          <span className="photo-counter">{String(index + 1).padStart(2, '0')} <i>/</i> {String(photos.length).padStart(2, '0')}</span>
+          <button type="button" aria-label="Previous snapshots" aria-controls="gallery" onClick={() => step(-1)}><Arrow direction="left" /></button>
+          <button type="button" aria-label={paused ? 'Play snapshots' : 'Pause snapshots'} aria-controls="gallery" onClick={() => setPaused(!paused)}>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={paused ? 'M6 4 20 12 6 20Z' : 'M6 5h4v14H6zm8 0h4v14h-4z'} />
+            </svg>
+          </button>
+          <button type="button" aria-label="Next snapshots" aria-controls="gallery" onClick={() => step(1)}><Arrow direction="right" /></button>
         </div>
       </div>
-      <div id="gallery" className="filmstrip" ref={strip} tabIndex={0} aria-label="Conference preview gallery">
-        {photos.map(([file, alt]) => <img key={file} src={`/images/${file}`} alt={alt} loading="lazy" width="560" height="373" />)}
+      <div id="gallery" className={`filmstrip ${playing ? 'playing' : ''}`} ref={strip} tabIndex={0}
+        aria-label="Conference preview gallery" role="group" aria-live={playing ? 'off' : 'polite'}
+        onPointerEnter={event => setHovered(event.pointerType === 'mouse')}
+        onPointerLeave={()=>setHovered(false)}
+        onPointerDown={event => { touch.current = event.clientX; event.currentTarget.setPointerCapture(event.pointerId) }}
+        onPointerCancel={()=>{ touch.current = null }}
+        onPointerUp={event => {
+          if (touch.current === null) return
+          const delta = event.clientX - touch.current
+          if (Math.abs(delta)>36) step(delta < 0 ? 1 : -1)
+          else {
+            const pressed = [...event.currentTarget.children].findIndex(figure => {
+              const box = figure.getBoundingClientRect()
+              return event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom
+            })
+            if (pressed === index) setPaused(value => !value)
+            else if (pressed >= 0) setIndex(pressed)
+          }
+          touch.current = null
+        }}
+        onKeyDown={event => {
+          if (event.key === 'ArrowLeft') step(-1)
+          if (event.key === 'ArrowRight') step(1)
+        }}>
+        {photos.map(([file, alt], i) => (
+          <figure key={file} className={i === index ? 'open' : undefined} aria-hidden={i !== index}>
+            <img src={`/images/${file}`} alt={alt} width="1440" height="960" loading="lazy" draggable="false" />
+          </figure>
+        ))}
       </div>
       <div className="progress" aria-hidden="true">
-        <span style={{ width: `${position.visible * 100}%`, left: `${position.fraction * (1 - position.visible) * 100}%` }} />
+        <span key={index} />
       </div>
     </section>
   )
 }
 
 export default function App() {
-  const moreMenu = useRef(null)
-
   useEffect(() => {
-    function closeOnOutsideClick(event) {
-      const menu = moreMenu.current
-      if (menu?.open && !menu.contains(event.target)) menu.open = false
-    }
-
-    document.addEventListener('click', closeOnOutsideClick, true)
-    return () => document.removeEventListener('click', closeOnOutsideClick, true)
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
-  if (window.location.pathname === "/register") {
-    return <main className="coming-soon"><h1>Coming soon</h1></main>
-  }
+  if (window.location.pathname === '/register') return <ComingSoon />
   return (
     <>
-      <header className="site-header">
-        <a className="wordmark" href="#home">
-          <img src="/images/debate-society.png" alt="Debate Society LNMIIT" width="48" height="48" />
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#home">Home</a>
-          <a href="#snapshots">Snapshots</a>
-          <a href="#committees">Committees</a>
-          <a href="#prize-pool">Prize Pool</a>
-          <details className="more" ref={moreMenu}>
-            <summary>More</summary>
-            <div className="menu">{moreLinks.map(([label, id]) => (
-              <a key={id} href={`#${id}`} onClick={event => { event.currentTarget.closest('details').open = false }}>{label}</a>
-            ))}</div>
-          </details>
-        </nav>
-        <a className="button register" href="/register">Register</a>
-      </header>
+      <Header />
       <main>
-        <section id="home" className={heroVersion === 'classic' ? 'hero' : heroVersion === 'heritage' ? 'hero diplomatic-hero heritage-hero' : heroVersion === 'turquoise' ? 'hero diplomatic-hero' : heroVersion === 'editorial' ? 'hero diplomatic-hero editorial-hero' : heroVersion === 'assembly' ? 'hero diplomatic-hero assembly-hero' : heroVersion === 'softened' ? 'hero original-hero' : heroVersion === 'skyline' ? 'hero original-hero skyline-hero' : heroVersion === 'unframed' ? 'hero unframed-hero' : isFormal ? 'hero formal-hero' : showDesert ? 'hero programme-hero realistic-desert' : isProgramme ? 'hero programme-hero' : 'hero invitation-hero'} aria-labelledby="title">
-          <img className="caravan" src="/images/caravan.png" alt="" />
-          <div className="diplomatic-globe" aria-hidden="true">
-            {showAssemblyArt && <svg className="globe-land" viewBox="0 0 240 240">
-              <path d="M29 58L48 40 73 42 81 51 95 53 87 69 70 77 66 91 53 96 48 116 37 107 33 91 17 80ZM55 116L69 109 86 122 92 143 80 165 78 185 66 202 59 182 61 165 48 147 43 129ZM116 49L133 36 156 39 166 51 186 45 206 54 224 75 211 87 192 84 181 100 167 96 159 113 146 105 138 85 120 84 108 74ZM117 98L138 100 152 113 147 136 136 158 128 170 118 151 112 130 103 118ZM190 151L207 145 224 156 224 176 208 186 190 178 181 163Z" />
-            </svg>}
-            <span /><i /><b />
-          </div>
+        <section id="home" className="hero" aria-labelledby="title">
           <div className="hero-content">
-            {(isFormal || (isProgramme && artVersion)) && <p className="hero-host">The Debate Society, LNMIIT</p>}
-            <h1 id="title"><img className="hero-wordmark" src="/images/conference-wordmark.png" alt="LNM MUN’27" width="1490" height="282" /></h1>
-            <p className="subtitle">Model United Nations</p>
-            <p className="tagline">The world takes the floor in Jaipur.</p>
-            <div className="event"><p>{conferenceDates}</p><p>LNMIIT, Jaipur</p></div>
-            <div className="hero-actions">
-              {isInvitation || isFormal ? <>
-                <a className="button" href="/register">Register Now <span aria-hidden="true">↗</span></a>
-                <a className="button outline" href="#snapshots">Explore the conference <span aria-hidden="true">↓</span></a>
-              </> : <>
-                <a className="button" href="#committees">Explore Committees <span aria-hidden="true">↓</span></a>
-                <a className="button outline" href="#about">About LNMMUN <span aria-hidden="true">↓</span></a>
-              </>}
+            <h1 id="title"><span className="visually-hidden">LNM MUN ’27</span><Lettering /></h1>
+            <div className="hero-standfirst">
+              <p className="subtitle">Model United Nations</p>
+              <p className="tagline">The world takes the floor in Jaipur.</p>
+              <div className="hero-actions">
+                <a className="button" href="#committees">Explore Committees <Arrow direction="down" /></a>
+                <a className="text-link" href="#about">About LNMUN <Arrow direction="down" /></a>
+              </div>
             </div>
-            {showEngraving && <img className="programme-engraving" src="/images/delegate-engraving.png" alt="" />}
           </div>
-          {showAssemblyArt && <svg className="programme-assembly" viewBox="0 0 320 104" fill="none" aria-hidden="true">
-            <path d="M23 94A137 137 0 0 1 297 94M49 94A111 111 0 0 1 271 94M75 94A85 85 0 0 1 245 94M101 94A59 59 0 0 1 219 94M22 94H298" />
-            <path d="M52 21L68 39M89 7L99 30M132 0L137 23M188 0L183 23M231 7L221 30M268 21L252 39M24 55L46 65M296 55L274 65M83 45L100 58M237 45L220 58M122 38L129 59M198 38L191 59M65 78L91 85M255 78L229 85" />
-            <path d="M145 84H175V94H145ZM152 76H168V84H152Z" />
-          </svg>}
-          {!isInvitation && <figure className="hero-conference-photo">
-            <img src="/images/DSC06916.jpg" alt="Delegates raising their placards during LNM MUN 2026" width="1440" height="960" />
-            <figcaption>In committee · LNM MUN’26</figcaption>
-          </figure>}
+          <Horizon />
+          <div className="conference-bar">
+            <div className="event" id="details">
+              <p>{conferenceDates}</p>
+              <p>LNMIIT, Jaipur</p>
+            </div>
+            <Countdown />
+          </div>
         </section>
-        <Countdown />
-        <Snapshots />
-        <section id="registration" className="registration" aria-labelledby="registration-title">
-          <h2 id="registration-title">Be part of <em>LNM MUN’27</em></h2>
-          <p>Registrations are now open for the conference. Join us on {conferenceDates} at LNMIIT, Jaipur.</p>
-          <a className="button" href="/register">Register Now</a>
-          <a className="registration-social" href="https://www.instagram.com/thedebatesocietylnmiit?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==">
-            Follow Debate Society LNMIIT on Instagram <span aria-hidden="true">↗</span>
-          </a>
-        </section>
+        <div id="about">
+          <Snapshots />
+        </div>
+        <Committees />
         <PrizePool />
+        <section id="registration" className="registration" aria-labelledby="registration-title">
+          <h2 id="registration-title">Be part of <span className="visually-hidden">LNM MUN’27</span><Lettering /></h2>
+          <p>Registrations are now open for the conference. Join us on <span>{conferenceDates}</span> at <span>LNMIIT, Jaipur.</span></p>
+          <a className="button" href="/register">Register Now <Arrow /></a>
+        </section>
       </main>
+      <footer className="site-footer roofline" id="contact">
+        <Arches />
+        <Mark name="society" label="Debate Society LNMIIT" />
+        <p>{conferenceDates}<br />LNMIIT, Jaipur</p>
+        <nav aria-label="Footer navigation">
+          {footerLinks.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
+        <a className="registration-social" href="https://www.instagram.com/thedebatesocietylnmiit?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==">
+          Follow Debate Society LNMIIT on Instagram <Arrow />
+        </a>
+      </footer>
     </>
   )
 }
