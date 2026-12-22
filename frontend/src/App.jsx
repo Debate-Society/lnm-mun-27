@@ -265,9 +265,12 @@ export default function App() {
         <nav aria-label="Footer navigation">
           {footerLinks.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </nav>
-        <a className="registration-social" href="https://www.instagram.com/thedebatesocietylnmiit?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==">
-          Follow Debate Society LNMIIT on Instagram <Arrow />
-        </a>
+        <div className="footer-contact">
+          <a className="registration-social" href="https://www.instagram.com/thedebatesocietylnmiit?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==">
+            Follow Debate Society LNMIIT on Instagram <Arrow />
+          </a>
+          <a className="registration-social" href="mailto:debsoc@lnmiit.ac.in">Email us <Arrow /></a>
+        </div>
       </footer>
     </>
   )

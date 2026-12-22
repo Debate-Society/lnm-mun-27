@@ -1,6 +1,37 @@
+import { useId } from 'react'
 import marks from './marks.json'
 
+const blueInk = '-1.7 0 1.7 0 -0.05'
+const cutouts = {
+  society: { file: 'debate-society.jpg', width: 200, height: 200, viewBox: '0 0 200 200', ink: '-0.26 -0.88 -0.09 0 1.2' },
+  UNGA: { file: 'unga.png', width: 726, height: 461, viewBox: '162 67 402 342', ink: blueInk },
+  IP: { file: 'international-press.png', width: 920, height: 763, viewBox: '0 0 920 763', ink: blueInk },
+  UNSC: { file: 'unsc.png', width: 563, height: 563, viewBox: '0 0 563 478', ink: blueInk },
+}
+
+function CutoutMark({ name, label }) {
+  const id = useId()
+  const { file, width, height, viewBox, ink } = cutouts[name]
+  return (
+    <svg className={`mark mark-${name}`} viewBox={viewBox} style={{ overflow: 'hidden' }}
+      aria-hidden={!label} role={label ? 'img' : undefined} aria-label={label}>
+      <defs>
+        <filter id={id + '-ink'} colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values={`0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  ${ink}`} />
+        </filter>
+        <mask id={id}>
+          <image href={`/images/${file}`} width={width} height={height} filter={`url(#${id}-ink)`} />
+        </mask>
+      </defs>
+      <rect width={width} height={height} fill="currentColor" mask={`url(#${id})`} />
+    </svg>
+  )
+}
+
 export function Mark({ name, label }) {
+  if (cutouts[name]) {
+    return <CutoutMark name={name} label={label} />
+  }
   const { viewBox, d } = marks[name]
   return (
     <svg className={`mark mark-${name}`} viewBox={viewBox} fill="currentColor"
