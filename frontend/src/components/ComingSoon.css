@@ -26,6 +26,37 @@
 .arrival h1 i { display: block; font-style: normal; }
 .arrival .text-link { animation: unveil .8s 1.2s ease-out backwards; }
 
+.contact-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.65rem, 2vw, 1.5rem);
+  width: min(100%, 54rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.contact-directory li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .85rem;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+}
+.contact-portrait {
+  width: clamp(2.5rem, 5vw, 4.25rem);
+  border-radius: 50%;
+  background: var(--turquoise);
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 1.8;
+}
+.contact-directory h2 { font: 400 clamp(1rem, 1.8vw, 1.6rem)/1.15 var(--display); }
+.contact-directory p { margin-top: .35rem; font-size: .9rem; }
+@media (max-width: 740px) {
+  .arrival:has(.contact-directory, .partner-sections) { --strip: 1rem; --open: 1.5rem; }
+}
+
 /* Two teal gates edged with Element.png in its original, vertical orientation. */
 .gate {
   position: absolute;
@@ -39,3 +70,22 @@
 .gate-left { right: calc(100% - var(--open)); scale: -1 1; --closed: calc(50vw - var(--open)); }
 @keyframes part { from { translate: var(--closed); } to { translate: 0; } }
 @keyframes unveil { from { opacity: 0; transform: translateY(.25em); } }
+.partner-sections {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: min(100%, 48rem);
+}
+.partner-sections section { border-top: var(--rule); padding-top: 1.25rem; }
+.partner-sections h2 { font: 400 clamp(1.5rem, 3vw, 2.5rem)/1.15 var(--display); }
+.past-partner-logos { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 3rem); width: min(100%, 32rem); margin: 1.5rem auto 0; }
+.past-partner-logos :is(img, svg) { display: block; width: 0; flex: 1; min-width: 0; overflow: hidden; }
+.partner-marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 2rem auto; }
+.partner-marks span { width: 100%; height: clamp(6rem, 10vw, 8rem); background: var(--teal); mask-position: center; mask-size: auto 83%; mask-repeat: no-repeat; }
+.partner-marks [data-mark="r-shield"] { mask-size: auto 100%; }
+.partner-marks [data-mark="hss"], .partner-marks [data-mark="cce"] { mask-size: contain; mask-position: center bottom; }
+.partner-marks [data-mark="plinth"] { mask-size: contain; }
+.partner-marks [data-mark="l-csi"] { height: calc(clamp(6rem, 10vw, 8rem) * 0.705); align-self: start; margin-top: calc(clamp(6rem, 10vw, 8rem) * 0.196); mask-size: contain; mask-position: center top; }
+@media (max-width: 740px) {
+  .partner-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

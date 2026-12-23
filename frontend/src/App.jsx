@@ -20,12 +20,12 @@ const photos = [
   ['DSC07550.jpg', 'Conference awards including the Best Delegation trophy'],
 ]
 const moreLinks = [
-  ['About LNMUN', 'about'], ['Prize Pool', 'prize-pool'], ['Partners', 'partners'],
-  ['Details', 'details'], ['Country Matrix', 'country-matrix'], ['Contact', 'contact'],
+  ['About LNMMUN', 'about'], ['Prize Pool', 'prize-pool'], ['Partners', 'partners'],
+  ['Details', 'details'], ['Country Matrix', 'country-matrix'],
 ]
 const footerLinks = [
   ['Home', 'home'], ['Snapshots', 'snapshots'], ['Committees', 'committees'],
-  ['About LNMUN', 'about'], ['Prize Pool', 'prize-pool'], ['Details', 'details'],
+  ['About LNMMUN', 'about'], ['Prize Pool', 'prize-pool'], ['Details', 'details'],
 ]
 
 function Arrow({ direction = 'up-right' }) {
@@ -60,10 +60,12 @@ function Header() {
     }
     highlight()
     window.addEventListener('scroll', highlight, { passive: true })
+    window.addEventListener('resize', highlight)
     document.addEventListener('pointerdown', dismiss)
     document.addEventListener('focusin', dismiss)
     return () => {
       window.removeEventListener('scroll', highlight)
+      window.removeEventListener('resize', highlight)
       document.removeEventListener('pointerdown', dismiss)
       document.removeEventListener('focusin', dismiss)
     }
@@ -81,7 +83,7 @@ function Header() {
       }
     }}>
       <div className="masthead">
-        <a className="wordmark" href="#home" onClick={closeMenu}><Mark name="society" label="Debate Society LNMIIT" /><Wordmark /></a>
+        <a className="wordmark" href="#home" onClick={closeMenu} aria-label="LNM MUN’27 Home"><Mark name="society" label="Debate Society LNMIIT" /><Wordmark /></a>
         <button ref={toggle} type="button" className="menu-toggle" aria-expanded={expanded}
           aria-controls="navigation" aria-label={expanded ? 'Close menu' : 'Open menu'}
           onClick={() => setExpanded(!expanded)}><span /><span /></button>
@@ -91,12 +93,13 @@ function Header() {
             <a key={label} href={`#${label.toLowerCase()}`}
               aria-current={active === label.toLowerCase() ? 'location' : undefined}>{label}</a>
           ))}
+          <a href="/contact">Contact</a>
           <details className="more" ref={more}>
             <summary>More</summary>
             <div className="menu">{moreLinks.map(([label, id]) =>
-              id === 'partners' || id === 'country-matrix'
+              id === 'country-matrix'
                 ? <span key={id} role="link" aria-disabled="true">{label}</span>
-                : <a key={id} href={`#${id}`}>{label}</a>
+                : <a key={id} href={id === 'partners' ? '/partners' : `#${id}`}>{label}</a>
             )}</div>
           </details>
         </nav>
@@ -221,7 +224,67 @@ export default function App() {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
   }, [])
 
-  if (window.location.pathname === '/register') return <ComingSoon />
+  const path = window.location.pathname.replace(/\/$/, '')
+  if (path === '/register') return <ComingSoon />
+  if (path === '/partners') {
+    return (
+      <ComingSoon>
+        <h1>Partners</h1>
+        <div className="partner-sections">
+          <section aria-labelledby="current-partners"><h2 id="current-partners">Current Partners</h2></section>
+          <section aria-labelledby="past-partners">
+            <h2 id="past-partners">Past Partners</h2>
+            <div className="partner-marks">
+              {[
+                ['hss', 'Department of Humanities and Social Sciences, LNMIIT Jaipur'],
+                ['cce', 'Department of Computer and Communication Engineering, LNMIIT Jaipur'],
+                ['l-csi', 'The LNMIIT Centre for Sustainability and Innovation'],
+                ['plinth', 'Plinth'],
+                ['cwph', 'CWPH'],
+                ['r-shield', 'R shield'],
+              ].map(([file, name]) => (
+                <span key={file} role="img" aria-label={name}
+                  data-mark={file} style={{ maskImage: `url(/images/partner-${file}.png)` }} />
+              ))}
+            </div>
+            <div className="past-partner-logos">
+              <img src="/images/partner-jackpott.png" alt="JACKPOTT" />
+              <svg viewBox="315 172 268 85" role="img" aria-label="T.I.M.E.">
+                  <defs>
+                    <filter id="time-ink" colorInterpolationFilters="sRGB">
+                      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2 7.2 0 0 -.48" />
+                    </filter>
+                  </defs>
+                  <image href="/images/past-partners.png" width="627" height="302" filter="url(#time-ink)" />
+                </svg>
+            </div>
+          </section>
+        </div>
+      </ComingSoon>
+    )
+  }
+  if (path === '/contact') {
+    return (
+      <ComingSoon>
+        <h1>Contact</h1>
+        <ul className="contact-directory" aria-label="Conference team demo profiles">
+          {Array.from({ length: 8 }, (_, index) => (
+            <li key={index}>
+              <svg className="contact-portrait" viewBox="0 0 60 60" role="img" aria-label="Photo placeholder">
+                <circle cx="30" cy="22" r="9" />
+                <path d="M12 51c0-10 8-17 18-17s18 7 18 17" />
+              </svg>
+              <div>
+                <h2>Team member {index + 1}</h2>
+                <p>Designation</p>
+                <p>Contact number</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </ComingSoon>
+    )
+  }
   return (
     <>
       <Header />
@@ -234,7 +297,7 @@ export default function App() {
               <p className="tagline">The world takes the floor in Jaipur.</p>
               <div className="hero-actions">
                 <a className="button" href="#committees">Explore Committees <Arrow direction="down" /></a>
-                <a className="text-link" href="#about">About LNMUN <Arrow direction="down" /></a>
+                <a className="text-link" href="#about">About LNMMUN <Arrow direction="down" /></a>
               </div>
             </div>
           </div>
