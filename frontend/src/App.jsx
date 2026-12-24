@@ -267,20 +267,33 @@ export default function App() {
     return (
       <ComingSoon>
         <h1>Contact</h1>
-        <ul className="contact-directory" aria-label="Conference team demo profiles">
-          {Array.from({ length: 8 }, (_, index) => (
+        <ul className="contact-directory" aria-label="Conference team contacts">
+          {Array.from({ length: 8 }, (_, index) => {
+            const contacts = [
+              ['Akshat Singh', 'General Secretary', '86999 98684'],
+              ['Aalekh Narain', 'Coordinator', '88513 41701'],
+              ['Akansh Saxena', 'Coordinator', '76680 10687'],
+              ['Ruhani Sukhija', 'Coordinator', '70145 31991'],
+              ['Anshul Sharma', 'Chief Advisor', '94134 14620'],
+              ['Abhinav Sharma', 'Chief Advisor', '94545 14735'],
+              ['Dhruv Yadav', 'Director General', '63783 42912'],
+              ['Daiwik Maheshwari', 'Advisor', '734 062 1501'],
+            ]
+            const contact = contacts[index]
+            const photos = ['/images/akshat-singh.jpg', '/images/aalekh-narain.png', '/images/akansh-saxena.jpg', '/images/ruhani-sukhija.jpg', '/images/anshul-sharma.jpg', '/images/abhinav-sharma.jpg', '/images/dhruv-yadav.jpg', '/images/daiwik-maheshwari.jpg']
+            return (
             <li key={index}>
-              <svg className="contact-portrait" viewBox="0 0 60 60" role="img" aria-label="Photo placeholder">
+              {photos[index] ? <img className={`contact-portrait contact-photo contact-photo-${index}`} src={photos[index]} alt={contact[0]} /> : <svg className="contact-portrait" viewBox="0 0 60 60" role="img" aria-label="Photo placeholder">
                 <circle cx="30" cy="22" r="9" />
                 <path d="M12 51c0-10 8-17 18-17s18 7 18 17" />
-              </svg>
+              </svg>}
               <div>
-                <h2>Team member {index + 1}</h2>
-                <p>Designation</p>
-                <p>Contact number</p>
+                <h2>{contact ? contact[0] : `Team member ${index + 1}`}</h2>
+                <p>{contact ? contact[1] : 'Designation'}</p>
+                <p>{contact ? <a href={`tel:${contact[2].replace(/\s/g, '')}`}>{contact[2]}</a> : 'Contact number'}</p>
               </div>
             </li>
-          ))}
+          )})}
         </ul>
       </ComingSoon>
     )
