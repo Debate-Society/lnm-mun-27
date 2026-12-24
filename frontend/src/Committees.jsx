@@ -1,23 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import './Committees.css'
+import { Mark } from './components/Insignia.jsx'
+import useSeen from './useSeen.js'
 
 const committees = [
-  { code: 'UNGA', logo: 'unga.jpeg', name: 'United Nations General Assembly', agenda: null },
-  { code: 'UNSC', logo: 'unsc.png', name: 'United Nations Security Council', agenda: null },
-  { code: 'AIPPM', logo: 'aippm.png', name: 'All India Political Parties Meet', agenda: null },
-  { code: 'ECOSOC', logo: 'ecosoc.png', name: 'United Nations Economic and Social Council', agenda: null },
-  { code: 'IP', logo: 'ip.jpeg', name: 'International Press', agenda: null },
+  { code: 'UNGA', name: 'United Nations General Assembly', agenda: null },
+  { code: 'UNSC', name: 'United Nations Security Council', agenda: null },
+  { code: 'AIPPM', name: 'All India Political Parties Meet', agenda: null },
+  { code: 'ECOSOC', name: 'United Nations Economic and Social Council', agenda: null },
+  { code: 'IP', name: 'International Press', agenda: null },
 ]
 
 export default function Committees() {
   const [active, setActive] = useState(0)
   const section = useRef(null)
+  const stage = useSeen()
   const [visible, setVisible] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
-  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [selected, setSelected] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [touchStart, setTouchStart] = useState(null)
-  const playing = visible && !reducedMotion && !hovered && !focused && !touchStart
+  const playing = !selected && visible && !reducedMotion && !hovered && !focused && !touchStart
 
   function startSwipe(event) {
     if (event.pointerType !== 'touch') return
@@ -30,6 +34,7 @@ export default function Committees() {
     const dy = event.clientY - touchStart.y
     setTouchStart(null)
     if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    setSelected(true)
     const direction = dx < 0 ? 1 : -1
     setActive(index => (index + direction + committees.length) % committees.length)
   }
@@ -39,7 +44,13 @@ export default function Committees() {
       setVisible(entry.intersectionRatio >= 0.4)
     }, { threshold: 0.4 })
     observer.observe(section.current)
-    return () => observer.disconnect()
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReducedMotion(motion.matches)
+    motion.addEventListener('change', update)
+    return () => {
+      motion.removeEventListener('change', update)
+      observer.disconnect()
+    }
   }, [])
 
   useEffect(() => {
@@ -56,45 +67,31 @@ export default function Committees() {
       onPointerLeave={() => setHovered(false)}
       onFocus={event => setFocused(event.target.matches(':focus-visible'))}
       onBlur={() => setFocused(false)}>
-      {/* Map gold and blue ink to black while dropping white and grey backgrounds. */}
-      <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-        <filter id="gold-to-black" colorInterpolationFilters="sRGB">
-          <feColorMatrix values="0 0 0 0 0
-                                 0 0 0 0 0
-                                 0 0 0 0 0
-                                 3.5 0 -3.5 0 -0.12" />
-        </filter>
-        <filter id="blue-to-black" colorInterpolationFilters="sRGB">
-          <feColorMatrix values="0 0 0 0 0
-                                 0 0 0 0 0
-                                 0 0 0 0 0
-                                 -2.4 0 2.4 0 -0.08" />
-        </filter>
-      </svg>
-      <div className="committee-stage">
-        <div className="committee-header">
-          <h2 id="committees-title">Committees</h2>
-          <div className="committee-index" role="group" aria-label="Select a committee">
-            {committees.map(({ code }, index) => (
-              <button key={code} type="button" aria-current={index === active ? 'step' : undefined}
-                onClick={() => setActive(index)}>
-                {code}
-              </button>
-            ))}
-          </div>
-
+      <h2 id="committees-title">Committees</h2>
+      <div className="committee-stage" ref={stage}>
+        <div className={`committee-index ${playing ? 'playing' : ''}`} style={{ '--active': active }} role="group" aria-label="Select a committee">
+          {committees.map(({ code, name }, index) => (
+            <button key={code} type="button" aria-current={index === active ? 'step' : undefined}
+              onClick={() => { setActive(index); setSelected(true) }}>
+              <span>{code}</span>
+              <span>{name}</span>
+              <svg viewBox="0 0 28 24" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden="true">
+                <path d="M1 12h25m-9-9 9 9-9 9"/>
+              </svg>
+            </button>
+          ))}
         </div>
         <div className="committee-layout">
           <div className="committee-slides" aria-live={playing ? 'off' : 'polite'} aria-atomic="true"
             onPointerDown={startSwipe} onPointerUp={finishSwipe} onPointerCancel={() => setTouchStart(null)}>
-            {committees.map(({ code, logo, name, agenda }, index) => (
+            {committees.map(({ code, name, agenda }, index) => (
               <article key={code} aria-hidden={index !== active}
                 className={index === active ? 'current' : undefined}>
                 <div className="committee-seal">
-                  <img className={code} src={`/images/committees/${logo}`} alt="" draggable="false" />
+                  <Mark name={code} />
                 </div>
                 <div className="committee-copy">
-                  <h3>{code}<span>{name}</span></h3>
+                  <h3>{name}</h3>
                   <h4>Agenda</h4>
                   <p>{agenda || 'To be announced'}</p>
                 </div>
