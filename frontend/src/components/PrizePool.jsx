@@ -5,24 +5,45 @@ import useSeen from '../useSeen.js'
 const awards = [
   {
     number: '01',
-    title: 'Best Delegate',
-    description: 'For outstanding diplomacy and leadership.',
-    prize: '₹10,000',
-    label: 'THE HIGHEST HONOUR',
+    title: 'Best Delegation',
+    description: 'For teamwork and diplomacy across committees.',
+    prize: '₹12,000',
+    label: 'DELEGATION',
   },
   {
     number: '02',
+    title: 'Best Delegate',
+    description: 'For outstanding diplomacy and leadership.',
+    prize: '₹8,000',
+    label: 'THE HIGHEST HONOUR',
+  },
+  {
+    number: '03',
     title: 'High Commendation',
     description: 'For exceptional performance and research.',
     prize: '₹5,000',
     label: 'DISTINCTION',
   },
   {
-    number: '03',
+    number: '04',
     title: 'Special Mention',
     description: 'For impactful participation and debate.',
     prize: '₹3,000',
     label: 'RECOGNITION',
+  },
+  {
+    number: '05',
+    title: 'Best Photographer',
+    description: 'For capturing the defining moments of debate.',
+    prize: '₹2,000',
+    label: 'INTERNATIONAL PRESS',
+  },
+  {
+    number: '06',
+    title: 'Best Caricaturist',
+    description: 'For wit and insight in political caricature.',
+    prize: '₹2,000',
+    label: 'INTERNATIONAL PRESS',
   },
 ]
 
@@ -38,11 +59,11 @@ export default function PrizePool() {
         <h2 id="prize-title">Prize Pool</h2>
         <div className="prize-total">
           <p>Prizes worth</p>
-          <strong><span>INR</span> 18,000</strong>
+          <strong><span>INR</span> 1,20,000+</strong>
         </div>
       </div>
       <div className="honours" ref={honours}>
-        <div className="awards-intro">The awards <span>01 — 03</span></div>
+        <div className="awards-intro">The awards <span>01 — 06</span></div>
         {awards.map(award => (
           <article className="award" key={award.number}>
             <span className="award-number">{award.number}</span>
@@ -57,6 +78,15 @@ export default function PrizePool() {
             </div>
           </article>
         ))}
+        <section className="prize-perks" aria-labelledby="perks-title">
+          <h3 id="perks-title">Special Perks</h3>
+          <ul>
+            <li>Trophy</li>
+            <li>Cash Prize</li>
+            <li>Certificate</li>
+            <li>Gifts &amp; Hampers</li>
+          </ul>
+        </section>
         <footer className="prize-footer">
           <span>Debate · Diplomacy · Distinction</span>
           <span>LNMIIT Jaipur / 2027</span>
