@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Debate Society</title>
+  <style>
+    svg { color: #102443 }
+    @media (prefers-color-scheme: dark) { svg { color: #f5d792 } }
+  </style>
+  <g fill="currentColor">
+    <ellipse cx="32" cy="13" rx="6" ry="7.5"/>
+    <path d="M21 32l1-8 6-3 4 10 4-10 6 3 1 8z"/>
+    <path d="M15 34h34v3H15z"/>
+    <g id="side">
+      <path d="M32 57C9 54 2 37 7 19 6 38 15 49 32 54z"/>
+      <path d="M7 23Q5 12 18 5 15 16 7 23M6 32Q-1 25 2 15L6 32M7 31Q8 22 16 18 14 27 7 31M11 43Q1 39 0 30L11 43M12 42Q8 34 14 28L12 42M19 51Q8 52 4 42L19 51M32 56Q21 62 12 53L32 56"/>
+      <path d="M15 42h12q-6 10-12 0"/>
+      <path d="M17 43l4-7 4 7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </g>
+    <use href="#side" transform="translate(64 0) scale(-1 1)"/>
+  </g>
+</svg>
