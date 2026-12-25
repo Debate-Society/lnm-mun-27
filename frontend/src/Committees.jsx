@@ -4,11 +4,11 @@ import { Mark } from './components/Insignia.jsx'
 import useSeen from './useSeen.js'
 
 const committees = [
-  { code: 'UNGA', name: 'United Nations General Assembly', agenda: null },
-  { code: 'UNSC', name: 'United Nations Security Council', agenda: null },
-  { code: 'AIPPM', name: 'All India Political Parties Meet', agenda: null },
-  { code: 'ECOSOC', name: 'United Nations Economic and Social Council', agenda: null },
-  { code: 'IP', name: 'International Press', agenda: null },
+  { code: 'UNGA', name: 'United Nations General Assembly', agenda: 'Strengthening International Governance on the Ethics of Artificial Intelligence, with Special Emphasis on Algorithmic and Quantum Accountability, Sovereign Jurisdiction, Equitable Access and Regulating Lethal Autonomous Weapons Systems (LAWS).' },
+  { code: 'UNSC', name: 'United Nations Security Council', agenda: 'Deliberating on Emerging Threats to Global Maritime Security and the Protection of Strategic Sea Lanes, with emphasis on freedom of navigation and the safety of civilian seafarers.' },
+  { code: 'AIPPM', name: 'All India Political Parties Meet', agenda: 'Assessing India’s Semiconductor Push: Balancing Fiscal Viability, Federal Equity, and Strategic Autonomy' },
+  { code: 'ECOSOC', name: 'United Nations Economic and Social Council', agenda: 'Developing Innovative Financing Models for Sustainable Development: Addressing Investment Risks, Funding Gaps and Economic Viability in Renewable Energy Transitions.' },
+  { code: 'IP', name: 'International Press', agenda: 'Photography and Caricature' },
 ]
 
 export default function Committees() {

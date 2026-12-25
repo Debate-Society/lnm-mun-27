@@ -3,7 +3,7 @@ import { Wordmark, Mark } from './Insignia.jsx'
 import Arches from './Arches.jsx'
 import './ComingSoon.css'
 
-export default function ComingSoon() {
+export default function ComingSoon({ children }) {
   const [replay, setReplay] = useState(0)
   return (
     <main className="coming-soon">
@@ -20,7 +20,7 @@ export default function ComingSoon() {
       <div className="arrival" key={replay}>
         <div className="gate gate-left"><Arches vertical /></div>
         <div className="gate gate-right"><Arches vertical /></div>
-        <h1>Coming <i>soon</i></h1>
+        {children ?? <h1>Coming <i>soon</i></h1>}
         <a href="/" className="text-link">← Home</a>
       </div>
     </main>

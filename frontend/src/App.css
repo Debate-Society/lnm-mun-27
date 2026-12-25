@@ -278,7 +278,7 @@ details[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .site-footer p { margin-top: 1.5rem; font: 400 var(--lead)/1.35 var(--display); letter-spacing: .02em; }
 .site-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem clamp(1.5rem, 2.8vw, 3.25rem); margin-top: clamp(1.75rem, 2.8vw, 2.75rem); font-size: var(--small); }
 .site-footer nav a:hover { text-decoration: underline 1px; text-underline-offset: .35em; }
-.site-footer .registration-social { margin-top: clamp(1.25rem, 2vw, 2rem); }
+.footer-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.5rem; margin-top: clamp(1.25rem, 2vw, 2rem); }
 
 /* Wide screens: a quiet line introduces the name, the name has the sky to itself, and the
    buttons wait on the water. */
