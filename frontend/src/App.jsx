@@ -276,7 +276,7 @@ export default function App() {
               ['Ruhani Sukhija', 'Coordinator', '70145 31991'],
               ['Anshul Sharma', 'Chief Advisor', '94134 14620'],
               ['Abhinav Sharma', 'Chief Advisor', '94545 14735'],
-              ['Dhruv Yadav', 'Chief Advisor', '63783 42912'],
+              ['Dhruv Yadav', 'Director General', '63783 42912'],
               ['Daiwik Maheshwari', 'Social Media Head', '734 062 1501'],
             ]
             const contact = contacts[index]
