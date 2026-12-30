@@ -36,6 +36,37 @@ function Arrow({ direction = 'up-right' }) {
   )
 }
 
+function RegisterDropdown({ label = 'Register', inHeader = false }) {
+  const dropdown = useRef(null)
+
+  useEffect(() => {
+    function dismiss(event) {
+      if (dropdown.current && !dropdown.current.contains(event.target)) dropdown.current.open = false
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [])
+
+  return (
+    <details ref={dropdown} className={`register-dropdown${inHeader ? ' register-dropdown-header' : ''}`} onKeyDown={event => {
+      if (event.key === 'Escape' && dropdown.current.open) {
+        event.stopPropagation()
+        dropdown.current.open = false
+        dropdown.current.querySelector('summary').focus()
+      }
+    }}>
+      <summary className={`button${inHeader ? ' register' : ''}`}>{label}</summary>
+      <div className="menu register-menu">
+        <a href="https://forms.gle/BeZhy6ADMik3BWXa8" target="_blank" rel="noopener noreferrer">Register</a>
+        <a href="https://forms.gle/G8hYGYE4e91rmQgeA" target="_blank" rel="noopener noreferrer">Register (LNMIIT Students)</a>
+      </div>
+    </details>
+  )
+}
 function Header() {
   const more = useRef(null)
   const [expanded, setExpanded] = useState(false)
@@ -103,7 +134,7 @@ function Header() {
             )}</div>
           </details>
         </nav>
-        <a className="button register" href="/register">Register <Arrow /></a>
+        <RegisterDropdown inHeader />
       </div>
     </header>
   )
@@ -225,7 +256,14 @@ export default function App() {
   }, [])
 
   const path = window.location.pathname.replace(/\/$/, '')
-  if (path === '/register') return <ComingSoon />
+  if (path === '/register') {
+    return (
+      <ComingSoon>
+        <h1>Register</h1>
+        <RegisterDropdown />
+      </ComingSoon>
+    )
+  }
   if (path === '/partners') {
     return (
       <ComingSoon>
@@ -331,7 +369,7 @@ export default function App() {
         <section id="registration" className="registration" aria-labelledby="registration-title">
           <h2 id="registration-title">Be part of <span className="visually-hidden">LNM MUN’27</span><Lettering /></h2>
           <p>Registrations are now open for the conference. Join us on <span>{conferenceDates}</span> at <span>LNMIIT, Jaipur.</span></p>
-          <a className="button" href="/register">Register Now <Arrow /></a>
+          <RegisterDropdown label="Register Now" />
         </section>
       </main>
       <footer className="site-footer roofline" id="contact">

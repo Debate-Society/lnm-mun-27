@@ -393,3 +393,16 @@ details[open] summary::after { transform: translateY(2px) rotate(225deg); }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+.register-dropdown { position: relative; display: inline-block; }
+.register-dropdown-header { flex-shrink: 0; }
+.register-dropdown > summary.button { cursor: pointer; font-size: var(--small); font-family: inherit; font-weight: 600; justify-content: center; }
+.register-dropdown > summary.button::after { flex-shrink: 0; }
+.register-dropdown > .register-menu { position: absolute; top: 100%; right: 0; z-index: 6; width: max-content; max-width: calc(100vw - 2rem); padding: .35rem 1rem; text-align: left; }
+.register-menu button { text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.register-menu button:hover { text-decoration: underline; text-underline-offset: .3em; }
+.registration .register-dropdown > summary { margin-top: clamp(1.5rem, 2.2vw, 2.25rem); }
+.registration .register-dropdown > .register-menu, .arrival .register-dropdown > .register-menu { right: auto; left: 50%; transform: translateX(-50%); }
+@media (max-width: 740px) {
+  .registration .register-dropdown { width: min(100%, 24rem); }
+}

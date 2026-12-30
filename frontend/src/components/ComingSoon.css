@@ -56,8 +56,9 @@
 }
 .contact-directory h2 { font: 400 clamp(1rem, 1.8vw, 1.6rem)/1.15 var(--display); }
 .contact-photo { aspect-ratio: 1; object-fit: cover; object-position: 38% 52%; }
+.contact-photo-0 { object-position: 50% 50%; }
 .contact-photo-1 { object-position: 50% 20%; }
-.contact-photo-2 { object-position: 50% 27%; }
+.contact-photo-2 { object-view-box: inset(22% 13% 4% 13%); object-position: 50% 50%; }
 .contact-photo-3 { object-position: 50% 22%; }
 .contact-photo-4 { object-position: 50% 30%; }
 .contact-photo-5 { object-position: 50% 35%; }
