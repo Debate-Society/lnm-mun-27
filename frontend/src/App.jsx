@@ -315,7 +315,7 @@ export default function App() {
               ['Anshul Sharma', 'Chief Advisor', '94134 14620'],
               ['Abhinav Sharma', 'Chief Advisor', '94545 14735'],
               ['Dhruv Yadav', 'Director General', '63783 42912'],
-              ['Daiwik Maheshwari', 'Advisor', '734 062 1501'],
+              ['Daiwik Maheshwari', 'Social Media Head', '734 062 1501'],
             ]
             const contact = contacts[index]
             const photos = ['/images/akshat-singh.jpg', '/images/aalekh-narain.png', '/images/akansh-saxena.jpg', '/images/ruhani-sukhija.jpg', '/images/anshul-sharma.jpg', '/images/abhinav-sharma.jpg', '/images/dhruv-yadav.jpg', '/images/daiwik-maheshwari.jpg']
