@@ -21,7 +21,7 @@ const photos = [
 ]
 const moreLinks = [
   ['About LNMMUN', 'about'], ['Prize Pool', 'prize-pool'], ['Partners', 'partners'],
-  ['Details', 'details'], ['Country Matrix', 'country-matrix'],
+  ['Details', 'details'],
 ]
 const footerLinks = [
   ['Home', 'home'], ['Snapshots', 'snapshots'], ['Committees', 'committees'],
@@ -128,9 +128,7 @@ function Header() {
           <details className="more" ref={more}>
             <summary>More</summary>
             <div className="menu">{moreLinks.map(([label, id]) =>
-              id === 'country-matrix'
-                ? <span key={id} role="link" aria-disabled="true">{label}</span>
-                : <a key={id} href={id === 'partners' ? '/partners' : `#${id}`}>{label}</a>
+              <a key={id} href={id === 'partners' ? '/partners' : `#${id}`}>{label}</a>
             )}</div>
           </details>
         </nav>
